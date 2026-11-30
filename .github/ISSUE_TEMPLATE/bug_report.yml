@@ -1,0 +1,36 @@
+﻿name: Rapport d'anomalie
+description: Fiche de consignation d'anomalie pour reproduction et analyse
+title: "[BUG] "
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Sévérité de l'anomalie
+      options:
+        - Mineure (esthétique / ergonomie)
+        - Majeure (fonctionnalité dégradée)
+        - Critique (blocage / perte d'intégrité ou sécurité)
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Description du comportement constaté vs attendu
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Étapes exactes de reproduction
+      placeholder: |
+        1. Lancer AuditStream...
+        2. Sélectionner le fichier...
+        3. Constater l'erreur...
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environnement et logs Serilog associés
+      placeholder: "Version app (ex: v1.0.0), OS Windows, extrait du fichier logs/auditstream-.log"

@@ -1,0 +1,43 @@
+﻿name: CI/CD - Build, Sécurité, Tests & Packaging
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main, develop ]
+
+jobs:
+  build-test-package:
+    runs-on: windows-latest
+
+    steps:
+      - name: 1. Checkout du code source
+        uses: actions/checkout@v4
+
+      - name: 2. Installation du SDK .NET 8 (LTS)
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: 3. Restauration des dépendances NuGet
+        run: dotnet restore AuditStream.sln
+
+      - name: 4. Audit de sécurité des dépendances (CVE)
+        run: dotnet list AuditStream.sln package --vulnerable --include-transitive
+
+      - name: 5. Compilation en mode Release
+        run: dotnet build AuditStream.sln --no-restore --configuration Release
+
+      - name: 6. Exécution des tests unitaires et mesure de couverture
+        run: dotnet test AuditStream.sln --no-build --configuration Release --verbosity normal --collect:"XPlat Code Coverage" --results-directory ./TestResults
+
+      - name: 7. Publication du package exécutable (CD)
+        run: dotnet publish AuditStream.UI/AuditStream.UI.csproj --configuration Release --runtime win-x64 --self-contained false --output ./publish
+
+      - name: 8. Archivage des artefacts (Exécutable + Rapports de couverture)
+        uses: actions/upload-artifact@v4
+        with:
+          name: AuditStream-Release-and-Coverage
+          path: |
+            ./publish
+            ./TestResults
