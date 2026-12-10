@@ -20,6 +20,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\AuditStream.Application\AuditStream.Application.csproj" />
+    <ProjectReference Include="..\AuditStream.Infrastructure\AuditStream.Infrastructure.csproj" />
   </ItemGroup>
 
   <ItemGroup>
