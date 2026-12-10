@@ -74,8 +74,9 @@ public sealed class XmlStreamProvider : IFileStreamProvider
             return fields;
 
         var recordDepth = reader.Depth;
+        var hasMoreNodes = await reader.ReadAsync();
 
-        while (await reader.ReadAsync())
+        while (hasMoreNodes)
         {
             cancellationToken.ThrowIfCancellationRequested();
 
@@ -87,7 +88,10 @@ public sealed class XmlStreamProvider : IFileStreamProvider
                 var fieldName = reader.Name;
                 var fieldValue = await reader.ReadElementContentAsStringAsync();
                 fields[fieldName] = fieldValue.Trim();
+                continue;
             }
+
+            hasMoreNodes = await reader.ReadAsync();
         }
 
         return fields;
