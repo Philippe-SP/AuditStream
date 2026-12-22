@@ -15,6 +15,9 @@ public sealed class XmlStreamProvider : IFileStreamProvider
         _recordElementName = recordElementName;
     }
 
+    public bool CanHandle(string filePath) => 
+        Path.GetExtension(filePath).Equals(".xml", StringComparison.OrdinalIgnoreCase);
+
     public async IAsyncEnumerable<DataRecord> StreamRecordsAsync(
         string filePath,
         [EnumeratorCancellation] CancellationToken cancellationToken = default)
