@@ -14,6 +14,9 @@ public sealed class CsvStreamProvider : IFileStreamProvider
         _delimiter = delimiter;
     }
 
+    public bool CanHandle(string filePath) => 
+        Path.GetExtension(filePath).Equals(".csv", StringComparison.OrdinalIgnoreCase);
+
     public async IAsyncEnumerable<DataRecord> StreamRecordsAsync(
         string filePath,
         [EnumeratorCancellation] CancellationToken cancellationToken = default)
